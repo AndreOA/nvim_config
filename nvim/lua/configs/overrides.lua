@@ -15,6 +15,9 @@ M.treesitter = {
     "markdown_inline",
     "ruby",
     "go",
+    "elixir",
+    "heex",
+    "eex",
   },
   indent = {
     enable = true,
@@ -91,8 +94,8 @@ M.mason = {
     -- shell stuff
     "shfmt",
 
-    -- golang
-    "gopls",
+    -- elixir (official language server; uses the project's asdf Elixir/OTP)
+    "expert",
   },
 }
 

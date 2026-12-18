@@ -10,7 +10,8 @@ capabilities.general.positionEncodings = { "utf-16" }
 capabilities.textDocument.completion.completionItem.documentationFormat = { "markdown", "plaintext" }
 capabilities.textDocument.completion.snippetSupport = false
 
-local servers = { "html", "cssls" }
+-- expert = Elixir (installed by Mason; settings come from nvim-lspconfig)
+local servers = { "html", "cssls", "expert" }
 vim.lsp.enable(servers)
 
 -- read :h vim.lsp.config for changing options of lsp servers 
@@ -37,23 +38,6 @@ vim.lsp.config("rubocop", {
   root_markers = { "Gemfile", ".git" },
 }) -- :contentReference[oaicite:2]{index=2}
 vim.lsp.enable("rubocop") -- :contentReference[oaicite:3]{index=3}
-
--- GOPLS
-vim.lsp.config("gopls", {
-  cmd = { "gopls" },
-  on_attach = on_attach,
-  capabilities = capabilities,
-  filetypes = { "go", "gomod", "gowork", "gotmpl" },
-  root_markers = { "go.work", "go.mod", ".git" },
-  settings = {
-    gopls = {
-      completeUnimported = true,
-      usePlaceholders = true,
-      analyses = { unusedparams = true },
-    },
-  },
-}) -- :contentReference[oaicite:4]{index=4}
-vim.lsp.enable("gopls") -- :contentReference[oaicite:5]{index=5}
 
 -- SOLARGRAPH (bundle-aware cmd)
 local function solargraph_cmd()

@@ -11,7 +11,11 @@ local options = {
 
 		sh = { "shfmt" },
     ruby = { "rubocop" },
-    go = { "goimports", "gofmt", "golines" },
+
+    -- mix format reads the project's .formatter.exs (incl. the HEEx plugin)
+    elixir = { "mix" },
+    heex = { "mix" },
+    eex = { "mix" },
 	},
 
   -- adding same formatter for multiple filetypes can look too much work for some

@@ -27,19 +27,39 @@ return {
     "nvim-tree/nvim-tree.lua",
     opts = require "configs.overrides".nvimtree
   },
-  {
-    "ray-x/go.nvim",
-    dependencies = {  -- optional packages
-      "ray-x/guihua.lua",
-      "neovim/nvim-lspconfig",
-      "nvim-treesitter/nvim-treesitter",
-    },
+  { -- Credo warnings inline for Elixir, only in projects that depend on credo
+    "mfussenegger/nvim-lint",
+    ft = { "elixir" },
     config = function()
-      require("go").setup()
+      local lint = require "lint"
+      lint.linters_by_ft = { elixir = { "credo" } }
+
+      local function has_credo()
+        local mix = vim.fs.find("mix.exs", { upward = true, path = vim.fn.expand "%:p:h" })[1]
+        if not mix then
+          return false
+        end
+        for _, line in ipairs(vim.fn.readfile(mix)) do
+          if line:find ":credo" then
+            return true
+          end
+        end
+        return false
+      end
+
+      vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
+        group = vim.api.nvim_create_augroup("elixir_credo", { clear = true }),
+        pattern = { "*.ex", "*.exs" },
+        callback = function()
+          if has_credo() then
+            lint.try_lint()
+          end
+        end,
+      })
+      if has_credo() then
+        lint.try_lint()
+      end
     end,
-    event = {"CmdlineEnter"},
-    ft = {"go", 'gomod'},
-    build = ':lua require("go.install").update_all_sync()' -- if you need to install/update all binaries
   },
   {
     "olimorris/codecompanion.nvim",
