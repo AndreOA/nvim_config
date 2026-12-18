@@ -11,3 +11,7 @@ rm -rf ~/.local/share/nvim
 
 To add the zshrc use the following command:
 `cp backup.zshrc ~/.zshrc`
+
+## macOS
+
+To set up a fresh Mac (Ghostty, Zellij, Oh My Zsh + Spaceship, Neovim with Elixir), follow [MACOS_SETUP.md](MACOS_SETUP.md).
