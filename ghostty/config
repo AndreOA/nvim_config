@@ -1,0 +1,136 @@
+# ============================================================================
+# Ghostty config — mirrors alacritty/alacritty.toml
+# Install: ln -s ~/Documents/nvim_config/ghostty ~/.config/ghostty
+# Reload:  Cmd+Shift+,   |   Check: ghostty +validate-config
+# ============================================================================
+
+
+# ============================================================================
+# SHELL — launch zellij directly (Alacritty: [terminal.shell] program = "zellij")
+# ============================================================================
+# Full path: apps launched from the Dock don't inherit your shell's PATH.
+command = /opt/homebrew/bin/zellij
+
+# Ghostty sets TERM=xterm-ghostty. If a remote host lacks that terminfo,
+# uncomment the fallback below.
+# term = xterm-256color
+
+
+# ============================================================================
+# WINDOW
+# ============================================================================
+window-width = 140
+window-height = 40
+
+window-padding-x = 10
+window-padding-y = 10
+window-padding-balance = true
+
+# Borderless (Alacritty: decorations = "None").
+window-decoration = none
+
+background-opacity = 1.0
+background-blur = false
+
+# Start maximized (Alacritty: startup_mode = "Maximized").
+maximize = true
+
+title = Ghostty
+window-theme = dark
+
+# Both Option keys type special characters (Option+2 = @, Option+8 = [).
+# Side effect: zellij's Alt keybinds can't be triggered from the keyboard.
+macos-option-as-alt = false
+
+
+# ============================================================================
+# SCROLLING
+# ============================================================================
+# zellij owns scrollback while running; these matter only in a bare shell.
+# Ghostty limits scrollback in bytes, not lines (~10 MB ≈ well over 10k lines).
+scrollback-limit = 10000000
+mouse-scroll-multiplier = 3
+
+
+# ============================================================================
+# FONT
+# ============================================================================
+# Bold/italic variants are picked up automatically from the same family.
+font-family = CodeNewRoman Nerd Font Mono
+font-size = 11.5
+
+
+# ============================================================================
+# COLORS — Tokyo Night (same palette as Alacritty / zellij)
+# ============================================================================
+background = #1a1b26
+foreground = #c0caf5
+
+cursor-color = #c0caf5
+cursor-text = #1a1b26
+
+selection-background = #283457
+selection-foreground = cell-foreground
+
+# 16-color ANSI palette: 0-7 normal, 8-15 bright.
+palette = 0=#15161e
+palette = 1=#f7768e
+palette = 2=#9ece6a
+palette = 3=#e0af68
+palette = 4=#7aa2f7
+palette = 5=#bb9af7
+palette = 6=#7dcfff
+palette = 7=#a9b1d6
+palette = 8=#414868
+palette = 9=#f7768e
+palette = 10=#9ece6a
+palette = 11=#e0af68
+palette = 12=#7aa2f7
+palette = 13=#bb9af7
+palette = 14=#7dcfff
+palette = 15=#c0caf5
+
+
+# ============================================================================
+# CURSOR
+# ============================================================================
+# Unfocused windows show a hollow cursor by default.
+cursor-style = block
+cursor-style-blink = false
+
+
+# ============================================================================
+# CLIPBOARD (Alacritty: osc52 = "OnlyCopy")
+# ============================================================================
+clipboard-read = deny
+clipboard-write = allow
+copy-on-select = false
+
+
+# ============================================================================
+# MOUSE / SELECTION
+# ============================================================================
+mouse-hide-while-typing = true
+selection-word-chars = ,│`|:"' ()[]{}<>\t
+
+# URLs: Ghostty detects links on its own; Cmd+click opens them
+# (replaces Alacritty's hints block).
+
+
+# ============================================================================
+# KEYBINDINGS
+# ============================================================================
+keybind = ctrl+shift+v=paste_from_clipboard
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+equal=increase_font_size:1
+keybind = ctrl+minus=decrease_font_size:1
+keybind = ctrl+zero=reset_font_size
+keybind = f11=toggle_fullscreen
+keybind = ctrl+shift+n=new_window
+
+# Hand these Cmd keys to zellij (its tab shortcuts) instead of Ghostty/macOS.
+keybind = cmd+shift+t=unbind
+keybind = cmd+left=unbind
+keybind = cmd+right=unbind
+keybind = cmd+shift+left=unbind
+keybind = cmd+shift+right=unbind

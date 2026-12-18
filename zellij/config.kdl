@@ -158,18 +158,20 @@ keybinds clear-defaults=true {
 
         // Custom keybinds
         // Move to tabs
-        bind "Ctrl left" { GoToPreviousTab; }
-        bind "Ctrl right" { GoToNextTab; }
+        // "Super" = Cmd on macOS. Needs the kitty keyboard protocol (on by
+        // default) and Ghostty must unbind these keys — see ghostty/config.
+        bind "Super left" { GoToPreviousTab; }
+        bind "Super right" { GoToNextTab; }
         bind "Ctrl PageUp" { GoToPreviousTab; }
         bind "Ctrl PageDown" { GoToNextTab; }
 
         // Move tabs
-        bind "Ctrl Shift left" { MoveTab  "left";}
-        bind "Ctrl Shift right" { MoveTab  "right";}
+        bind "Super Shift left" { MoveTab  "left";}
+        bind "Super Shift right" { MoveTab  "right";}
         bind "Ctrl Shift PageUp" { MoveTab "left";}
         bind "Ctrl Shift PageDown" { MoveTab "right"; }
 
-        bind "Ctrl Shift t" { NewTab; SwitchToMode "normal"; }
+        bind "Super Shift t" { NewTab; SwitchToMode "normal"; }
     }
     shared_except "locked" "move" {
         bind "Ctrl h" { SwitchToMode "move"; }

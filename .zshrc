@@ -1,15 +1,17 @@
 # If you come from bash you might have to change your $PATH.
 #export PATH=/$USER/.local/bin:$PATH
-export PATH=/home/aatalaia/.local/bin:$PATH
+export PATH="$HOME/.local/bin:$PATH"
 # Path to your oh-my-zsh installation.
   export ZSH=~/.oh-my-zsh
 
-export PATH=$PATH:/usr/local/go/bin
+# Optional tools — each line only runs if the tool is installed, so the same
+# file works on Linux and macOS.
+[ -d /usr/local/go/bin ] && export PATH=$PATH:/usr/local/go/bin
 export RBENV_ROOT="$HOME/.rbenv"
-export PATH="$RBENV_ROOT/bin:$PATH"
-export PATH=$PATH:$(go env GOPATH)/bin
+[ -d "$RBENV_ROOT/bin" ] && export PATH="$RBENV_ROOT/bin:$PATH"
+command -v go >/dev/null && export PATH=$PATH:$(go env GOPATH)/bin
 
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-zsh is loaded.
 # See https://github.com/robbyrussell/oh-my-zsh/wiki/Themes
@@ -101,9 +103,9 @@ fi
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-eval "$(rbenv init - zsh)"
+command -v rbenv >/dev/null && eval "$(rbenv init - zsh)"
 
-eval "$(mise activate zsh)"
+command -v mise >/dev/null && eval "$(mise activate zsh)"
 
 alias ll='ls -alF'
 alias la='ls -A'
@@ -114,3 +116,6 @@ bindkey -s "^[OM" "^M"
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# Machine-specific settings (not in git), e.g. work PATHs on the Mac.
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
